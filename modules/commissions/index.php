@@ -146,13 +146,13 @@ require __DIR__ . '/../../includes/header.php';
                                 <div class="small text-muted"><?= e((string) $row['CustomerName']) ?></div>
                             </td>
                             <td>
-                                <div class="fw-semibold"><?= e((string) $row['ProfessionalName']) ?></div>
+                                <div><?= e((string) $row['ProfessionalName']) ?></div>
                                 <div class="small text-muted"><?= e((string) $row['ProfessionalCode']) ?></div>
                             </td>
                             <td><?= e((string) $row['ServiceName']) ?></td>
                             <td class="text-end text-nowrap"><?= e(format_money($row['ServiceAmount'])) ?></td>
                             <td class="text-end text-nowrap">
-                                <div class="fw-semibold"><?= e(format_money($row['CommissionAmount'])) ?></div>
+                                <div><?= e(format_money($row['CommissionAmount'])) ?></div>
                                 <div class="small text-muted">
                                     <?= e((string) $row['CommissionType'] === 'Percentage'
                                         ? number_format((float) $row['CommissionRate'], 2) . '%'

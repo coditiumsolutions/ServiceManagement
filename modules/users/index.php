@@ -48,14 +48,14 @@ if (is_post_request()) {
             }
             $pdo->prepare('UPDATE admin_users SET is_active = 0 WHERE uid = ?')->execute([$userId]);
             regenerate_csrf_token();
-            flash('success', 'User "' . $target['username'] . '" deactivated.');
+            flash('success', 'User"' . $target['username'] . '" deactivated.');
             redirect('modules/users/index.php');
         }
 
         if ($action === 'activate') {
             $pdo->prepare('UPDATE admin_users SET is_active = 1 WHERE uid = ?')->execute([$userId]);
             regenerate_csrf_token();
-            flash('success', 'User "' . $target['username'] . '" activated.');
+            flash('success', 'User"' . $target['username'] . '" activated.');
             redirect('modules/users/index.php');
         }
 
@@ -70,7 +70,7 @@ if (is_post_request()) {
             }
             $pdo->prepare('DELETE FROM admin_users WHERE uid = ? AND is_active = 0')->execute([$userId]);
             regenerate_csrf_token();
-            flash('success', 'User "' . $target['username'] . '" deleted.');
+            flash('success', 'User"' . $target['username'] . '" deleted.');
             redirect('modules/users/index.php');
         }
 
@@ -182,7 +182,7 @@ require __DIR__ . '/../../includes/header.php';
                         $isActive = (int) $row['is_active'] === 1;
                         ?>
                         <tr>
-                            <td class="fw-semibold">
+                            <td>
                                 <?= e((string) $row['full_name']) ?>
                                 <?php if ($isSelf): ?>
                                     <span class="badge badge-soft-info ms-1">You</span>

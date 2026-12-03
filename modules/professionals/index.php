@@ -206,9 +206,9 @@ require __DIR__ . '/../../includes/header.php';
                     <?php foreach ($rows as $row): ?>
                         <?php $isActive = (int) $row['IsActive'] === 1; ?>
                         <tr>
-                            <td class="fw-semibold"><?= e((string) $row['ProfessionalCode']) ?></td>
+                            <td><?= e((string) $row['ProfessionalCode']) ?></td>
                             <td>
-                                <div class="fw-semibold"><?= e((string) $row['FullName']) ?></div>
+                                <div><?= e((string) $row['FullName']) ?></div>
                                 <?php if (!empty($row['City'])): ?>
                                     <div class="small text-muted"><?= e((string) $row['City']) ?></div>
                                 <?php endif; ?>

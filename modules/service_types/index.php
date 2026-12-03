@@ -177,7 +177,7 @@ require __DIR__ . '/../../includes/header.php';
                         <?php $isActive = (int) $row['IsActive'] === 1; ?>
                         <tr>
                             <td>
-                                <div class="fw-semibold"><?= e((string) $row['ServiceName']) ?></div>
+                                <div><?= e((string) $row['ServiceName']) ?></div>
                                 <?php if (!empty($row['Description'])): ?>
                                     <div class="small text-muted"><?= e((string) $row['Description']) ?></div>
                                 <?php endif; ?>

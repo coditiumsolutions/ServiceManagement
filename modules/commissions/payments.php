@@ -142,10 +142,10 @@ require __DIR__ . '/../../includes/header.php';
                 <?php else: ?>
                     <?php foreach ($rows as $row): ?>
                         <tr>
-                            <td class="fw-semibold"><?= e((string) $row['PaymentNo']) ?></td>
+                            <td><?= e((string) $row['PaymentNo']) ?></td>
                             <td class="text-nowrap"><?= e(format_datetime((string) $row['PaymentDateTime'])) ?></td>
                             <td>
-                                <div class="fw-semibold"><?= e((string) $row['ProfessionalName']) ?></div>
+                                <div><?= e((string) $row['ProfessionalName']) ?></div>
                                 <div class="small text-muted"><?= e((string) $row['ProfessionalCode']) ?></div>
                             </td>
                             <td><?= e((string) $row['RequestNo']) ?></td>

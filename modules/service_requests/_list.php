@@ -84,7 +84,7 @@ require __DIR__ . '/../../includes/header.php';
                     <?php foreach ($requests as $row): ?>
                         <tr>
                             <td>
-                                <a href="<?= e(url('modules/service_requests/view.php?id=' . (int) $row['uid'])) ?>" class="fw-semibold text-decoration-none">
+                                <a href="<?= e(url('modules/service_requests/view.php?id=' . (int) $row['uid'])) ?>" class="text-decoration-none">
                                     <?= e((string) $row['RequestNo']) ?>
                                 </a>
                                 <div class="small text-muted"><?= e(format_datetime((string) $row['RequestDateTime'])) ?></div>

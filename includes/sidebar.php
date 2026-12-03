@@ -16,6 +16,8 @@ $sidebarActiveKey = isset($activeMenu) ? (string) $activeMenu : '';
 $sidebarGroupIcons = sidebar_group_icons();
 ?>
 <aside class="app-sidebar" id="appSidebar" aria-label="Main navigation">
+    <div class="sidebar-brand" role="img" aria-label="<?= e(APP_NAME) ?>"
+         style="--sidebar-brand-image: url('<?= e(url('images/bghome.png')) ?>?v=<?= e(rawurlencode(APP_VERSION)) ?>');"></div>
     <div class="sidebar-inner">
         <ul class="sidebar-nav list-unstyled mb-0">
             <?php foreach (sidebar_menu() as $sectionTitle => $sectionItems): ?>

@@ -124,12 +124,12 @@ require __DIR__ . '/../../includes/header.php';
                         ?>
                         <tr>
                             <td>
-                                <div class="fw-semibold"><?= e((string) $row['ProfessionalName']) ?></div>
+                                <div><?= e((string) $row['ProfessionalName']) ?></div>
                                 <div class="small text-muted"><?= e((string) $row['ProfessionalCode'] . ' · ' . $row['MobileNo']) ?></div>
                             </td>
                             <td class="text-end text-nowrap"><?= e(format_money($row['BasicSalary'])) ?></td>
                             <td class="text-end text-nowrap"><?= e(format_money($row['Allowances'])) ?></td>
-                            <td class="text-end text-nowrap fw-semibold"><?= e(format_money($total)) ?></td>
+                            <td class="text-end text-nowrap"><?= e(format_money($total)) ?></td>
                             <td class="text-nowrap"><?= e(format_datetime((string) $row['EffectiveFrom'], 'd M Y')) ?></td>
                             <td class="text-nowrap">
                                 <?php if ($isCurrent): ?>

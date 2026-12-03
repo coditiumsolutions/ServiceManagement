@@ -152,7 +152,7 @@ require __DIR__ . '/../../includes/header.php';
                     <?php foreach ($rows as $row): ?>
                         <?php $isActive = (int) $row['IsActive'] === 1; ?>
                         <tr>
-                            <td class="fw-semibold"><?= e((string) $row['CategoryName']) ?></td>
+                            <td><?= e((string) $row['CategoryName']) ?></td>
                             <td><?= e((string) ($row['Description'] ?: '—')) ?></td>
                             <td class="text-end">
                                 <a class="theme-link" href="<?= e(url('modules/service_types/index.php?category_id=' . (int) $row['uid'])) ?>">

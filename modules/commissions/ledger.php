@@ -97,7 +97,7 @@ require __DIR__ . '/../../includes/header.php';
             <div class="app-card card h-100">
                 <div class="card-body">
                     <div class="text-muted small">Total credits</div>
-                    <div class="fs-5 fw-semibold text-success"><?= e(format_money($ledger['summary']['credit'])) ?></div>
+                    <div class="fs-5 text-success"><?= e(format_money($ledger['summary']['credit'])) ?></div>
                 </div>
             </div>
         </div>
@@ -105,7 +105,7 @@ require __DIR__ . '/../../includes/header.php';
             <div class="app-card card h-100">
                 <div class="card-body">
                     <div class="text-muted small">Total debits</div>
-                    <div class="fs-5 fw-semibold text-danger"><?= e(format_money($ledger['summary']['debit'])) ?></div>
+                    <div class="fs-5 text-danger"><?= e(format_money($ledger['summary']['debit'])) ?></div>
                 </div>
             </div>
         </div>
@@ -113,7 +113,7 @@ require __DIR__ . '/../../includes/header.php';
             <div class="app-card card h-100">
                 <div class="card-body">
                     <div class="text-muted small">Running balance</div>
-                    <div class="fs-5 fw-semibold"><?= e(format_money($ledger['summary']['balance'])) ?></div>
+                    <div class="fs-5"><?= e(format_money($ledger['summary']['balance'])) ?></div>
                 </div>
             </div>
         </div>
@@ -160,7 +160,7 @@ require __DIR__ . '/../../includes/header.php';
                                 <td class="text-end text-nowrap <?= $entry['Debit'] > 0 ? 'text-danger' : '' ?>">
                                     <?= $entry['Debit'] > 0 ? e(format_money($entry['Debit'])) : '—' ?>
                                 </td>
-                                <td class="text-end text-nowrap fw-semibold"><?= e(format_money($entry['Balance'])) ?></td>
+                                <td class="text-end text-nowrap"><?= e(format_money($entry['Balance'])) ?></td>
                             </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>

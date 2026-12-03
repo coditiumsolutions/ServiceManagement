@@ -110,7 +110,7 @@ require __DIR__ . '/../../includes/header.php';
                     <?php foreach ($assignments as $row): ?>
                         <tr>
                             <td>
-                                <a class="fw-semibold text-decoration-none" href="<?= e(url('modules/service_requests/view.php?id=' . (int) $row['RequestId'])) ?>">
+                                <a class="text-decoration-none" href="<?= e(url('modules/service_requests/view.php?id=' . (int) $row['RequestId'])) ?>">
                                     <?= e((string) $row['RequestNo']) ?>
                                 </a>
                                 <div class="small text-muted"><?= e((string) $row['Priority']) ?></div>

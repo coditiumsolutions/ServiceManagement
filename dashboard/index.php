@@ -195,8 +195,7 @@ for ($monthIndex = 0; $monthIndex < DASHBOARD_SUMMARY_MONTHS; $monthIndex++) {
     ];
 }
 
-$monthlyResult = dashboard_rows(
-    "SELECT DATE_FORMAT(RequestDateTime, '%Y-%m') AS MonthKey,
+$monthlyResult = dashboard_rows("SELECT DATE_FORMAT(RequestDateTime, '%Y-%m') AS MonthKey,
             COUNT(*) AS TotalRequests,
             SUM(RequestStatus = ?) AS CompletedRequests,
             SUM(RequestStatus = ?) AS CancelledRequests,
@@ -360,7 +359,7 @@ $dashboardCharts = [
                             <tbody>
                             <?php foreach ($recentRequests['rows'] as $request): ?>
                                 <tr>
-                                    <td class="fw-semibold"><?= e($request['RequestNo']) ?></td>
+                                    <td><?= e($request['RequestNo']) ?></td>
                                     <td>
                                         <?= e($request['CustomerName']) ?>
                                         <div class="small text-muted"><?= e($request['MobileNo']) ?></div>
@@ -401,7 +400,7 @@ $dashboardCharts = [
                             <tbody>
                             <?php foreach ($recentAssignments['rows'] as $assignment): ?>
                                 <tr>
-                                    <td class="fw-semibold"><?= e($assignment['RequestNo']) ?></td>
+                                    <td><?= e($assignment['RequestNo']) ?></td>
                                     <td>
                                         <?= e($assignment['ProfessionalName']) ?>
                                         <div class="small text-muted"><?= e($assignment['ProfessionalCode']) ?></div>
@@ -455,7 +454,7 @@ $dashboardCharts = [
                     <?php foreach ($monthlySummary as $monthData): ?>
                         <?php $barPercent = (int) round($monthData['total'] / $maxMonthlyRequests * 100); ?>
                         <tr>
-                            <td class="fw-semibold text-nowrap"><?= e($monthData['label']) ?></td>
+                            <td class="text-nowrap"><?= e($monthData['label']) ?></td>
                             <td>
                                 <div class="d-flex align-items-center gap-2">
                                     <div class="summary-bar flex-grow-1" role="img" aria-label="<?= e($monthData['total']) ?> requests">
@@ -471,7 +470,7 @@ $dashboardCharts = [
                     <?php endforeach; ?>
                     </tbody>
                     <tfoot>
-                    <tr class="fw-semibold">
+                    <tr>
                         <td>Total</td>
                         <td><?= e(format_number($summaryTotals['total'])) ?></td>
                         <td class="text-end"><?= e(format_number($summaryTotals['completed'])) ?></td>

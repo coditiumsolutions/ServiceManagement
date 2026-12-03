@@ -33,7 +33,7 @@ try {
     flash('danger', 'Unable to sync salary totals for the selected month.');
 }
 
-$where  = ['pp.PayrollMonth = ?', "pp.PayrollStatus <> 'Cancelled'"];
+$where  = ['pp.PayrollMonth = ?',"pp.PayrollStatus <> 'Cancelled'"];
 $params = [$monthFilter . '-01'];
 
 if ($search !== '') {
@@ -143,37 +143,37 @@ require __DIR__ . '/../../includes/header.php';
     <div class="col-6 col-md-2">
         <div class="app-card card h-100"><div class="card-body py-3">
             <div class="text-muted small">Basic salary</div>
-            <div class="fw-semibold"><?= e(format_money($totals['basic'])) ?></div>
+            <div><?= e(format_money($totals['basic'])) ?></div>
         </div></div>
     </div>
     <div class="col-6 col-md-2">
         <div class="app-card card h-100"><div class="card-body py-3">
             <div class="text-muted small">Allowances</div>
-            <div class="fw-semibold"><?= e(format_money($totals['allowances'])) ?></div>
+            <div><?= e(format_money($totals['allowances'])) ?></div>
         </div></div>
     </div>
     <div class="col-6 col-md-2">
         <div class="app-card card h-100"><div class="card-body py-3">
             <div class="text-muted small">Commission</div>
-            <div class="fw-semibold"><?= e(format_money($totals['commission'])) ?></div>
+            <div><?= e(format_money($totals['commission'])) ?></div>
         </div></div>
     </div>
     <div class="col-6 col-md-2">
         <div class="app-card card h-100"><div class="card-body py-3">
             <div class="text-muted small">Total salary</div>
-            <div class="fw-semibold"><?= e(format_money($totals['total'])) ?></div>
+            <div><?= e(format_money($totals['total'])) ?></div>
         </div></div>
     </div>
     <div class="col-6 col-md-2">
         <div class="app-card card h-100"><div class="card-body py-3">
             <div class="text-muted small">Paid</div>
-            <div class="fw-semibold text-success"><?= e(format_money($totals['paid'])) ?></div>
+            <div class="text-success"><?= e(format_money($totals['paid'])) ?></div>
         </div></div>
     </div>
     <div class="col-6 col-md-2">
         <div class="app-card card h-100"><div class="card-body py-3">
             <div class="text-muted small">Remaining</div>
-            <div class="fw-semibold text-danger"><?= e(format_money($totals['remaining'])) ?></div>
+            <div class="text-danger"><?= e(format_money($totals['remaining'])) ?></div>
         </div></div>
     </div>
 </div>
@@ -206,15 +206,15 @@ require __DIR__ . '/../../includes/header.php';
                     <?php foreach ($rows as $row): ?>
                         <tr>
                             <td>
-                                <div class="fw-semibold"><?= e((string) $row['ProfessionalName']) ?></div>
+                                <div><?= e((string) $row['ProfessionalName']) ?></div>
                                 <div class="small text-muted"><?= e((string) $row['ProfessionalCode']) ?></div>
                             </td>
                             <td class="text-end text-nowrap"><?= e(format_money($row['BasicSalary'])) ?></td>
                             <td class="text-end text-nowrap"><?= e(format_money($row['Allowances'])) ?></td>
                             <td class="text-end text-nowrap"><?= e(format_money($row['CommissionAmount'])) ?></td>
-                            <td class="text-end text-nowrap fw-semibold"><?= e(format_money($row['NetPayable'])) ?></td>
+                            <td class="text-end text-nowrap"><?= e(format_money($row['NetPayable'])) ?></td>
                             <td class="text-end text-nowrap"><?= e(format_money($row['PaidAmount'])) ?></td>
-                            <td class="text-end text-nowrap fw-semibold"><?= e(format_money($row['BalanceAmount'])) ?></td>
+                            <td class="text-end text-nowrap"><?= e(format_money($row['BalanceAmount'])) ?></td>
                             <td><?= status_badge((string) $row['PayrollStatus']) ?></td>
                             <td class="text-end">
                                 <a class="theme-link-btn" href="<?= e(url('modules/payroll/view.php?id=' . (int) $row['uid'])) ?>">

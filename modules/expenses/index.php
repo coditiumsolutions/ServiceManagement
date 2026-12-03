@@ -192,7 +192,7 @@ require __DIR__ . '/../../includes/header.php';
                     <?php foreach ($rows as $row): ?>
                         <tr>
                             <td>
-                                <div class="fw-semibold"><?= e((string) $row['ExpenseNo']) ?></div>
+                                <div><?= e((string) $row['ExpenseNo']) ?></div>
                                 <?php if (!empty($row['RequestNo'])): ?>
                                     <div class="small text-muted"><?= e((string) $row['RequestNo']) ?></div>
                                 <?php endif; ?>
